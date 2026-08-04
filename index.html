@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio de Oscar Gonzalez – Desarrollador Web Frontend. Estudiante de Ingeniería en Sistemas con experiencia en HTML, CSS, JavaScript y C." />
+  <meta name="keywords" content="Oscar Gonzalez, portafolio, desarrollador web, frontend, HTML, CSS, JavaScript, ingeniería en sistemas" />
+  <meta name="author" content="Oscar Gonzalez" />
+  <meta property="og:title" content="Oscar Gonzalez | Desarrollador Web Frontend" />
+  <meta property="og:description" content="Portafolio de Oscar Gonzalez – Desarrollador Web Frontend & Estudiante de Ingeniería en Sistemas." />
+  <meta property="og:type" content="website" />
+  <title>Oscar Gonzalez | Desarrollador Web Frontend</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Cursor decorativo: puramente visual, oculto a lectores de pantalla -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+  <!-- LOADER: región de estado mientras la página carga -->
+  <div class="loader" id="loader" role="status" aria-label="Cargando sitio">
+    <div class="loader__content">
+      <div class="loader__ring" aria-hidden="true"></div>
+      <p class="loader__text">
+        <span class="loader__label">Inicializando</span>
+        <span class="loader__dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+      </p>
+      <div class="loader__bar-wrapper" aria-hidden="true">
+        <div class="loader__bar" id="loaderBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <nav class="navbar__container" aria-label="Navegación principal">
+      <a href="#hero" class="navbar__logo" aria-label="Inicio — Oscar Gonzalez">
+        <span class="navbar__logo-bracket" aria-hidden="true">&lt;</span>OG<span class="navbar__logo-bracket" aria-hidden="true">/&gt;</span>
+      </a>
+      <button class="navbar__burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <ul class="navbar__menu" id="navMenu">
+        <li><a href="#about"    class="navbar__link">Sobre mí</a></li>
+        <li><a href="#skills"   class="navbar__link">Habilidades</a></li>
+        <li><a href="#projects" class="navbar__link">Proyectos</a></li>
+        <li><a href="#contact"  class="navbar__link navbar__link--cta">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero" aria-labelledby="heroName">
+      <div class="hero__bg-grid" aria-hidden="true"></div>
+      <div class="hero__container">
+
+        <div class="hero__text">
+          <p class="hero__eyebrow" data-reveal>
+            <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+            Disponible para proyectos
+          </p>
+          <h1 class="hero__name" id="heroName" data-reveal>
+            <span class="hero__name-first">Oscar</span>
+            <span class="hero__name-last">Gonzalez</span>
+          </h1>
+          <!-- Typewriter decorativo -->
+          <p class="hero__title" data-reveal aria-hidden="true">
+            <span id="typingText"></span><span class="hero__cursor">|</span>
+          </p>
+          <p class="hero__description" data-reveal>
+            Desarrollador <strong>Web Frontend</strong> y estudiante de <strong>Ingeniería en Sistemas</strong>.
+            Creo interfaces modernas, limpias y funcionales. También me adentro en la programación de bajo nivel —
+            desde sitios web hasta neuronas artificiales en C.
+          </p>
+          <!-- nav porque son enlaces de acción principal de la página -->
+          <nav class="hero__actions" data-reveal aria-label="Acciones principales">
+            <a href="#projects" class="btn btn--primary" id="heroProjectsBtn">
+              <span>Ver Proyectos</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://github.com/oscargonzalezz" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--github" id="heroGithubBtn" aria-label="Perfil de GitHub de Oscar Gonzalez (abre en nueva pestaña)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </nav>
+          <!-- dl = description list: pares término/valor, semánticamente correcto para estadísticas -->
+          <dl class="hero__stats" data-reveal>
+            <div class="hero__stat">
+              <dd class="hero__stat-number" data-count="4">0</dd>
+              <dt class="hero__stat-label">Lenguajes</dt>
+            </div>
+            <div class="hero__stat-divider" aria-hidden="true"></div>
+            <div class="hero__stat">
+              <dd class="hero__stat-number" data-count="2">0</dd>
+              <dt class="hero__stat-label">Proyectos</dt>
+            </div>
+            <div class="hero__stat-divider" aria-hidden="true"></div>
+            <div class="hero__stat">
+              <dd class="hero__stat-number" data-count="6">0</dd>
+              <dt class="hero__stat-label">Semestres</dt>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero__visual" data-reveal>
+          <div class="hero__image-wrapper">
+            <div class="hero__image-glow" aria-hidden="true"></div>
+            <div class="hero__image-ring hero__image-ring--1" aria-hidden="true"></div>
+            <div class="hero__image-ring hero__image-ring--2" aria-hidden="true"></div>
+            <picture>
+              <img
+                src="assets/images/profile.jpg"
+                alt="Oscar Gonzalez – Desarrollador Web Frontend"
+                class="hero__image"
+                id="heroProfileImg"
+                width="340"
+                height="440"
+                loading="eager"
+              />
+            </picture>
+            <div class="hero__badge hero__badge--top" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <div>
+                <span class="hero__badge-title">Web Developer</span>
+                <span class="hero__badge-sub">HTML · CSS · JS</span>
+              </div>
+            </div>
+            <div class="hero__badge hero__badge--bottom" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <div>
+                <span class="hero__badge-title">C · Low-level</span>
+                <span class="hero__badge-sub">Sistemas &amp; IA</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="sr-only">Foto de perfil de Oscar Gonzalez</figcaption>
+        </figure>
+
+      </div>
+      <p class="hero__scroll" aria-label="Desplázate hacia abajo">
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+        <small>scroll</small>
+      </p>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="section-container">
+        <header class="section-header" data-reveal>
+          <small class="section-tag">01 / Sobre mí</small>
+          <h2 class="section-title" id="aboutTitle">¿Quién soy?</h2>
+        </header>
+        <div class="about__grid">
+          <div class="about__text" data-reveal>
+            <p>
+              Soy <strong>Oscar Gonzalez</strong>, desarrollador Web Frontend y estudiante de
+              <strong>Ingeniería en Sistemas</strong> (6to semestre). Me especializo en construir
+              interfaces web modernas, limpias y bien estructuradas. Disfruto cada capa del stack:
+              desde la semántica HTML hasta las animaciones y la lógica en JavaScript.
+            </p>
+            <p>
+              Paralelamente, tengo experiencia en programación de bajo nivel con <strong>C</strong>,
+              lo que me da una base sólida para entender el comportamiento real de los sistemas.
+              Mi objetivo es crecer como desarrollador y trabajar en proyectos que tengan impacto real.
+            </p>
+          </div>
+          <div class="about__card-stack" data-reveal>
+            <!-- figure: contenido autónomo tipo tarjeta de código -->
+            <figure class="about__info-card">
+              <figcaption class="about__info-card-header">
+                <div class="about__info-card-dot" aria-hidden="true"></div>
+                <span>oscar_gonzalez.profile</span>
+              </figcaption>
+              <!-- dl: pares de término/valor -->
+              <dl class="about__info-card-body">
+                <div class="about__info-row">
+                  <dt class="about__info-key">nombre</dt>
+                  <dd class="about__info-val">"Oscar Gonzalez"</dd>
+                </div>
+                <div class="about__info-row">
+                  <dt class="about__info-key">rol</dt>
+                  <dd class="about__info-val">"Web Frontend Dev"</dd>
+                </div>
+                <div class="about__info-row">
+                  <dt class="about__info-key">carrera</dt>
+                  <dd class="about__info-val">"Ing. en Sistemas"</dd>
+                </div>
+                <div class="about__info-row">
+                  <dt class="about__info-key">semestre</dt>
+                  <dd class="about__info-val">6</dd>
+                </div>
+                <div class="about__info-row">
+                  <dt class="about__info-key">disponible</dt>
+                  <dd class="about__info-val about__info-val--green">true</dd>
+                </div>
+              </dl>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="skills" id="skills" aria-labelledby="skillsTitle">
+      <div class="section-container">
+        <header class="section-header" data-reveal>
+          <small class="section-tag">02 / Habilidades</small>
+          <h2 class="section-title" id="skillsTitle">Stack Tecnológico</h2>
+        </header>
+        <!-- ul: lista de habilidades -->
+        <ul class="skills__grid" data-reveal>
+
+          <li>
+            <article class="skill-card" aria-label="Habilidad: HTML5">
+              <div class="skill-card__header">
+                <div class="skill-card__icon skill-card__icon--html" aria-hidden="true">HTML</div>
+                <div class="skill-card__meta">
+                  <h3 class="skill-card__name">HTML5</h3>
+                  <span class="skill-card__level">Avanzado</span>
+                </div>
+              </div>
+              <p class="skill-card__desc">Semántica moderna, accesibilidad, SEO y estructura de documentos web de calidad.</p>
+            </article>
+          </li>
+
+          <li>
+            <article class="skill-card" aria-label="Habilidad: CSS3">
+              <div class="skill-card__header">
+                <div class="skill-card__icon skill-card__icon--css" aria-hidden="true">CSS</div>
+                <div class="skill-card__meta">
+                  <h3 class="skill-card__name">CSS3</h3>
+                  <span class="skill-card__level">Avanzado</span>
+                </div>
+              </div>
+              <p class="skill-card__desc">Diseño responsivo, animaciones, variables CSS, flexbox, grid y glassmorphism.</p>
+            </article>
+          </li>
+
+          <li>
+            <article class="skill-card" aria-label="Habilidad: JavaScript">
+              <div class="skill-card__header">
+                <div class="skill-card__icon skill-card__icon--js" aria-hidden="true">JS</div>
+                <div class="skill-card__meta">
+                  <h3 class="skill-card__name">JavaScript</h3>
+                  <span class="skill-card__level">Intermedio</span>
+                </div>
+              </div>
+              <p class="skill-card__desc">DOM, ES6+, animaciones, Canvas API, lógica de interfaz y programación asíncrona.</p>
+            </article>
+          </li>
+
+          <li>
+            <article class="skill-card" aria-label="Habilidad: C">
+              <div class="skill-card__header">
+                <div class="skill-card__icon skill-card__icon--c" aria-hidden="true">C</div>
+                <div class="skill-card__meta">
+                  <h3 class="skill-card__name">C</h3>
+                  <span class="skill-card__level">Avanzado</span>
+                </div>
+              </div>
+              <p class="skill-card__desc">Programación de bajo nivel, memoria, punteros y algoritmos complejos de IA.</p>
+            </article>
+          </li>
+
+          <li>
+            <article class="skill-card skill-card--extra" aria-label="Herramientas de desarrollo">
+              <div class="skill-card__header">
+                <div class="skill-card__icon skill-card__icon--tools" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <div class="skill-card__meta">
+                  <h3 class="skill-card__name">Herramientas</h3>
+                  <span class="skill-card__level">Dev Tools</span>
+                </div>
+              </div>
+              <p class="skill-card__desc">Flujo de trabajo diario para desarrollo y control de versiones.</p>
+              <!-- ul: lista real de herramientas -->
+              <ul class="skills__tags" aria-label="Herramientas usadas">
+                <li class="skill-tag">Git</li>
+                <li class="skill-tag">VS Code</li>
+                <li class="skill-tag">RayLib</li>
+              </ul>
+            </article>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="projects" id="projects" aria-labelledby="projectsTitle">
+      <div class="section-container">
+        <header class="section-header" data-reveal>
+          <small class="section-tag">03 / Proyectos</small>
+          <h2 class="section-title" id="projectsTitle">Lo que he construido</h2>
+        </header>
+
+        <!-- ol: lista ordenada; los proyectos tienen prioridad implícita -->
+        <ol class="projects__grid--horizontal" data-reveal>
+
+          <li>
+            <article class="project-card project-card--web">
+              <!-- Slideshow: primera imagen es la principal, el resto itera después -->
+              <div class="project-card__slideshow"
+                   data-images='["assets/images/project-portfolio.png","assets/images/portfolio-skills.png","assets/images/portfolio-contact.png"]'
+                   role="region"
+                   aria-label="Galería del proyecto Portfolio Web">
+                <div class="slideshow__track">
+                  <img src="assets/images/project-portfolio.png" alt="Portafolio web de Oscar Gonzalez - vista principal" class="slideshow__img is-active" loading="eager" width="600" height="340" />
+                  <img src="assets/images/portfolio-skills.png" alt="Portafolio web - sección de habilidades" class="slideshow__img" loading="lazy" width="600" height="340" />
+                  <img src="assets/images/portfolio-contact.png" alt="Portafolio web - sección de contacto" class="slideshow__img" loading="lazy" width="600" height="340" />
+                </div>
+                <div class="slideshow__overlay" aria-hidden="true">
+                  <div class="project-card__badges">
+                    <span class="project-badge project-badge--web">&#11088; Destacado</span>
+                    <span class="project-badge">Web</span>
+                  </div>
+                  <div class="slideshow__dots" aria-hidden="true">
+                    <span class="slideshow__dot is-active"></span>
+                    <span class="slideshow__dot"></span>
+                    <span class="slideshow__dot"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Portfolio Web</h3>
+                <p class="project-card__subtitle">Este mismo sitio que estás viendo</p>
+                <p class="project-card__desc">
+                  Portafolio personal construido íntegramente a mano con
+                  <strong>HTML5 semántico, CSS3 y JavaScript vanilla</strong> — sin frameworks ni librerías de UI.
+                  Incluye sistema de partículas con Canvas API, animaciones scroll, cursor personalizado y diseño responsivo completo.
+                </p>
+                <!-- ul: lista de tecnologías -->
+                <ul class="project-card__stack" aria-label="Tecnologías usadas">
+                  <li class="tech-tag tech-tag--html">HTML5</li>
+                  <li class="tech-tag tech-tag--css">CSS3</li>
+                  <li class="tech-tag tech-tag--js">JavaScript</li>
+                  <li class="tech-tag">Canvas API</li>
+                </ul>
+                <a href="https://github.com/oscargonzalezz" target="_blank" rel="noopener noreferrer" class="project-card__link" aria-label="Ver Portfolio en GitHub (abre en nueva pestaña)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                  Ver en GitHub
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="project-card project-card--sina">
+              <!-- Slideshow: primera imagen es la principal (Analizador RX), el resto itera -->
+              <div class="project-card__slideshow"
+                   data-images='["assets/images/sina-real.png","assets/images/sina-red-neuronal.png","assets/images/sina-entrenamiento.png","assets/images/sina-red-neuronal-2.png"]'
+                   role="region"
+                   aria-label="Galería del proyecto SINA">
+                <div class="slideshow__track">
+                  <img src="assets/images/sina-real.png" alt="SINA - Analizador RX: detección de caries en radiografías dentales" class="slideshow__img is-active" loading="eager" width="600" height="340" />
+                  <img src="assets/images/sina-red-neuronal.png" alt="SINA - Red Neuronal: visualización de capas y pesos sinápticos" class="slideshow__img" loading="lazy" width="600" height="340" />
+                  <img src="assets/images/sina-entrenamiento.png" alt="SINA - Entrenamiento: histórico del error MSE" class="slideshow__img" loading="lazy" width="600" height="340" />
+                  <img src="assets/images/sina-red-neuronal-2.png" alt="SINA - Red Neuronal vista alternativa" class="slideshow__img" loading="lazy" width="600" height="340" />
+                </div>
+                <div class="slideshow__overlay" aria-hidden="true">
+                  <div class="project-card__badges">
+                    <span class="project-badge project-badge--challenge">&#128302; Alta Complejidad</span>
+                    <span class="project-badge">Universitario</span>
+                  </div>
+                  <div class="slideshow__dots" aria-hidden="true">
+                    <span class="slideshow__dot is-active"></span>
+                    <span class="slideshow__dot"></span>
+                    <span class="slideshow__dot"></span>
+                    <span class="slideshow__dot"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">SINA</h3>
+                <p class="project-card__subtitle">Sistema de Inteligencia de Neurona Artificial</p>
+                <p class="project-card__desc">
+                  Uno de los proyectos más desafiantes que enfrenté en la universidad: una
+                  <strong>neurona artificial perceptrón implementada desde cero en C puro</strong>,
+                  sin librerías de IA, capaz de analizar radiografías dentales y clasificar tejido
+                  sano vs. caries. Un reto técnico real que combina matemática, visión computacional
+                  y programación de bajo nivel con interfaz visual en <strong>RayLib</strong>.
+                </p>
+                <!-- ul: lista de tecnologías -->
+                <ul class="project-card__stack" aria-label="Tecnologías usadas">
+                  <li class="tech-tag tech-tag--c">C</li>
+                  <li class="tech-tag tech-tag--raylib">RayLib</li>
+                  <li class="tech-tag">IA / ML</li>
+                  <li class="tech-tag">Visión Computacional</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact__bg-glow" aria-hidden="true"></div>
+      <div class="section-container">
+        <header class="section-header" data-reveal>
+          <small class="section-tag">04 / Contacto</small>
+          <h2 class="section-title contact__title" id="contactTitle">
+            ¡Trabajemos<br/><span class="text-gradient">Juntos!</span>
+          </h2>
+          <p class="contact__subtitle" data-reveal>
+            Estoy disponible para proyectos web, colaboraciones o cualquier consulta.
+          </p>
+        </header>
+
+        <!-- address: elemento semántico para información de contacto del autor -->
+        <address class="contact__grid" data-reveal>
+          <ul class="contact__cards">
+
+            <li>
+              <a href="https://wa.me/584149900775" target="_blank" rel="noopener noreferrer" class="contact-card contact-card--vertical" id="contactWhatsApp" aria-label="Contactar por WhatsApp (abre en nueva pestaña)">
+                <span class="contact-card__icon contact-card__icon--whatsapp" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </span>
+                <span class="contact-card__info">
+                  <strong class="contact-card__title">WhatsApp</strong>
+                  <span class="contact-card__value">+58 414-990-0775</span>
+                </span>
+                <span class="contact-card__arrow" aria-hidden="true">&#8594;</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="mailto:odgonzalez17@gmail.com" class="contact-card" id="contactEmail" aria-label="Enviar correo a odgonzalez17@gmail.com">
+                <span class="contact-card__icon contact-card__icon--email" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <span class="contact-card__info">
+                  <strong class="contact-card__title">Correo</strong>
+                  <span class="contact-card__value">odgonzalez17@gmail.com</span>
+                </span>
+                <span class="contact-card__arrow" aria-hidden="true">&#8594;</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="https://github.com/oscargonzalezz" target="_blank" rel="noopener noreferrer" class="contact-card" id="contactGithub" aria-label="Visitar perfil de GitHub @oscargonzalezz (abre en nueva pestaña)">
+                <span class="contact-card__icon contact-card__icon--github" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                </span>
+                <span class="contact-card__info">
+                  <strong class="contact-card__title">GitHub</strong>
+                  <span class="contact-card__value">@oscargonzalezz</span>
+                </span>
+                <span class="contact-card__arrow" aria-hidden="true">&#8594;</span>
+              </a>
+            </li>
+
+          </ul>
+        </address>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__top">
+        <a href="#hero" class="footer__logo" aria-label="Volver al inicio">
+          <span aria-hidden="true">&lt;</span>OG<span aria-hidden="true">/&gt;</span>
+        </a>
+        <p class="footer__tagline">Construyendo el futuro web, una línea de código a la vez.</p>
+      </div>
+      <hr class="footer__divider" aria-hidden="true" />
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; <span id="footerYear"></span> Oscar Gonzalez &middot; Todos los derechos reservados</p>
+        <p class="footer__made">Hecho con HTML, CSS &amp; JS puro</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Volver al inicio de la página" title="Volver arriba">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
