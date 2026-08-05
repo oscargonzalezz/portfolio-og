@@ -2003,8 +2003,8 @@ button {
     position: static;
   }
 
-  /* Hide IDE card on mobile — photo is the first impression */
-  .hero__graphics .about__info-card {
+  /* Hide photo + IDE card on mobile — text is the first impression */
+  .hero__graphics {
     display: none;
   }
 
