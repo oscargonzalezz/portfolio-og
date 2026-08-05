@@ -334,10 +334,10 @@ const Navbar = (() => {
 const TypingEffect = (() => {
   const PHRASES = [
     'Estudiante de Ingeniería en Sistemas',
-    'Desarrollador C / C++',
     'Desarrollador Web Frontend',
-    'Apasionado por la IA',
-    'Construyo soluciones reales',
+    'Programador C / C++',
+    'Buscando mi primera experiencia laboral',
+    'Enfocado en crear soluciones reales',
   ];
 
   let idx = 0;
