@@ -50,7 +50,6 @@
         <span aria-hidden="true"></span>
       </button>
       <ul class="navbar__menu" id="navMenu">
-        <li><a href="#about"    class="navbar__link">Sobre mí</a></li>
         <li><a href="#skills"   class="navbar__link">Habilidades</a></li>
         <li><a href="#projects" class="navbar__link">Proyectos</a></li>
         <li><a href="#contact"  class="navbar__link navbar__link--cta">Contacto</a></li>
@@ -154,58 +153,37 @@
       </p>
     </section>
 
-    <!-- ===== ABOUT ===== -->
-    <section class="about" id="about" aria-labelledby="aboutTitle">
-      <div class="section-container">
-        <header class="section-header" data-reveal>
-          <small class="section-tag">#01 / Sobre mí</small>
-          <h2 class="section-title" id="aboutTitle">¿Quién soy?</h2>
-        </header>
-        <div class="about__grid">
-          <div class="about__text" data-reveal>
-            <p>
-              Soy <strong>Oscar Gonzalez</strong>, estudiante de <strong>Ingeniería en Sistemas</strong> (6to semestre). 
-              Habiendo superado ya la etapa más compleja y abstracta de la carrera, mi enfoque absoluto es conseguir mi 
-              <strong>primera experiencia laboral</strong> para demostrar y potenciar todo lo que he aprendido.
-            </p>
-            <p>
-              Mis conocimientos principales están en el Desarrollo Web (<strong>HTML, CSS, JS</strong>, explorando actualmente <strong>React</strong>). 
-              Sin embargo, mi perfil técnico tiene un fuerte respaldo en <strong>C</strong>, lenguaje con el que programé mi propio 
-              proyecto universitario (una red neuronal artificial) desde cero, demostrando una sólida lógica algorítmica y capacidad de 
-              resolución de problemas complejos.
-            </p>
-          </div>
-
-          <!-- figure: tarjeta de perfil estilo IDE -->
-          <figure class="about__info-card" data-reveal>
-            <figcaption class="about__info-card-header">
-              <div class="about__info-card-dot" aria-hidden="true"></div>
-              <span>oscar_gonzalez.profile</span>
-            </figcaption>
-            <dl class="about__info-card-body">
-              <div class="about__info-row">
-                <dt class="about__info-key">nombre</dt>
-                <dd class="about__info-val">"Oscar Gonzalez"</dd>
-              </div>
-              <div class="about__info-row">
-                <dt class="about__info-key">rol</dt>
-                <dd class="about__info-val">"Web Frontend Dev"</dd>
-              </div>
-              <div class="about__info-row">
-                <dt class="about__info-key">carrera</dt>
-                <dd class="about__info-val">"Ing. en Sistemas"</dd>
-              </div>
-              <div class="about__info-row">
-                <dt class="about__info-key">semestre</dt>
-                <dd class="about__info-val">6</dd>
-              </div>
-              <div class="about__info-row">
-                <dt class="about__info-key">disponible</dt>
-                <dd class="about__info-val about__info-val--green">true</dd>
-              </div>
-            </dl>
-          </figure>
-        </div>
+    <!-- ===== CODE PROFILE (Visual Transition) ===== -->
+    <section class="about" aria-label="Perfil técnico en código">
+      <div class="section-container" style="display: flex; justify-content: center; padding-top: 0; padding-bottom: 0;">
+        <figure class="about__info-card" data-reveal style="width: 100%; max-width: 650px;">
+          <figcaption class="about__info-card-header">
+            <div class="about__info-card-dot" aria-hidden="true"></div>
+            <span>oscar_gonzalez.profile</span>
+          </figcaption>
+          <dl class="about__info-card-body">
+            <div class="about__info-row">
+              <dt class="about__info-key">nombre</dt>
+              <dd class="about__info-val">"Oscar Gonzalez"</dd>
+            </div>
+            <div class="about__info-row">
+              <dt class="about__info-key">rol</dt>
+              <dd class="about__info-val">"Web Frontend Dev"</dd>
+            </div>
+            <div class="about__info-row">
+              <dt class="about__info-key">carrera</dt>
+              <dd class="about__info-val">"Ing. en Sistemas"</dd>
+            </div>
+            <div class="about__info-row">
+              <dt class="about__info-key">semestre</dt>
+              <dd class="about__info-val">6</dd>
+            </div>
+            <div class="about__info-row">
+              <dt class="about__info-key">disponible</dt>
+              <dd class="about__info-val about__info-val--green">true</dd>
+            </div>
+          </dl>
+        </figure>
       </div>
     </section>
 
@@ -213,7 +191,7 @@
     <section class="skills" id="skills" aria-labelledby="skillsTitle">
       <div class="section-container">
         <header class="section-header" data-reveal>
-          <small class="section-tag">#02 / Habilidades</small>
+          <small class="section-tag">#01 / Habilidades</small>
           <h2 class="section-title" id="skillsTitle">Stack Tecnológico</h2>
         </header>
         <!-- ul: lista de habilidades -->
@@ -300,7 +278,7 @@
     <section class="projects" id="projects" aria-labelledby="projectsTitle">
       <div class="section-container">
         <header class="section-header" data-reveal>
-          <small class="section-tag">#03 / Proyectos</small>
+          <small class="section-tag">#02 / Proyectos</small>
           <h2 class="section-title" id="projectsTitle">Lo que he construido</h2>
         </header>
 
@@ -410,7 +388,7 @@
       <div class="contact__bg-glow" aria-hidden="true"></div>
       <div class="section-container">
         <header class="section-header" data-reveal>
-          <small class="section-tag">#04 / Contacto</small>
+          <small class="section-tag">#03 / Contacto</small>
           <h2 class="section-title contact__title" id="contactTitle">
             ¡Trabajemos<br/><span class="text-gradient">Juntos!</span>
           </h2>
