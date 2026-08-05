@@ -997,16 +997,16 @@ button {
 }
 
 .about__info-card-body {
-  padding: var(--space-6);
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .about__info-row {
   display: flex;
-  gap: var(--space-4);
-  font-size: 0.875rem;
+  gap: var(--space-3);
+  font-size: 0.8rem;
   align-items: baseline;
 }
 
@@ -2001,6 +2001,11 @@ button {
 
   .about__card-stack {
     position: static;
+  }
+
+  /* Hide IDE card on mobile — photo is the first impression */
+  .hero__graphics .about__info-card {
+    display: none;
   }
 
   /* Skills Mobile */
