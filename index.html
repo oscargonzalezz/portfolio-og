@@ -97,18 +97,18 @@
           <!-- dl = description list: pares término/valor, semánticamente correcto para estadísticas -->
           <dl class="hero__stats" data-reveal>
             <div class="hero__stat">
-              <dd class="hero__stat-number" data-count="4">4</dd>
               <dt class="hero__stat-label">Lenguajes</dt>
+              <dd class="hero__stat-number">4</dd>
             </div>
             <div class="hero__stat-divider" aria-hidden="true"></div>
             <div class="hero__stat">
-              <dd class="hero__stat-number" data-count="2">2</dd>
               <dt class="hero__stat-label">Proyectos</dt>
+              <dd class="hero__stat-number">2</dd>
             </div>
             <div class="hero__stat-divider" aria-hidden="true"></div>
             <div class="hero__stat">
-              <dd class="hero__stat-number" data-count="6">6</dd>
               <dt class="hero__stat-label">Semestres</dt>
+              <dd class="hero__stat-number">6</dd>
             </div>
           </dl>
         </div>
@@ -131,17 +131,17 @@
             </picture>
             <div class="hero__badge hero__badge--top" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-              <div>
+              <p>
                 <span class="hero__badge-title">Web Developer</span>
                 <span class="hero__badge-sub">HTML · CSS · JS</span>
-              </div>
+              </p>
             </div>
             <div class="hero__badge hero__badge--bottom" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              <div>
+              <p>
                 <span class="hero__badge-title">C · Low-level</span>
                 <span class="hero__badge-sub">Sistemas &amp; IA</span>
-              </div>
+              </p>
             </div>
           </div>
           <figcaption class="sr-only">Foto de perfil de Oscar Gonzalez</figcaption>
@@ -175,38 +175,36 @@
               resolución de problemas complejos.
             </p>
           </div>
-          <div class="about__card-stack" data-reveal>
-            <!-- figure: contenido autónomo tipo tarjeta de código -->
-            <figure class="about__info-card">
-              <figcaption class="about__info-card-header">
-                <div class="about__info-card-dot" aria-hidden="true"></div>
-                <span>oscar_gonzalez.profile</span>
-              </figcaption>
-              <!-- dl: pares de término/valor -->
-              <dl class="about__info-card-body">
-                <div class="about__info-row">
-                  <dt class="about__info-key">nombre</dt>
-                  <dd class="about__info-val">"Oscar Gonzalez"</dd>
-                </div>
-                <div class="about__info-row">
-                  <dt class="about__info-key">rol</dt>
-                  <dd class="about__info-val">"Web Frontend Dev"</dd>
-                </div>
-                <div class="about__info-row">
-                  <dt class="about__info-key">carrera</dt>
-                  <dd class="about__info-val">"Ing. en Sistemas"</dd>
-                </div>
-                <div class="about__info-row">
-                  <dt class="about__info-key">semestre</dt>
-                  <dd class="about__info-val">6</dd>
-                </div>
-                <div class="about__info-row">
-                  <dt class="about__info-key">disponible</dt>
-                  <dd class="about__info-val about__info-val--green">true</dd>
-                </div>
-              </dl>
-            </figure>
-          </div>
+
+          <!-- figure: tarjeta de perfil estilo IDE -->
+          <figure class="about__info-card" data-reveal>
+            <figcaption class="about__info-card-header">
+              <div class="about__info-card-dot" aria-hidden="true"></div>
+              <span>oscar_gonzalez.profile</span>
+            </figcaption>
+            <dl class="about__info-card-body">
+              <div class="about__info-row">
+                <dt class="about__info-key">nombre</dt>
+                <dd class="about__info-val">"Oscar Gonzalez"</dd>
+              </div>
+              <div class="about__info-row">
+                <dt class="about__info-key">rol</dt>
+                <dd class="about__info-val">"Web Frontend Dev"</dd>
+              </div>
+              <div class="about__info-row">
+                <dt class="about__info-key">carrera</dt>
+                <dd class="about__info-val">"Ing. en Sistemas"</dd>
+              </div>
+              <div class="about__info-row">
+                <dt class="about__info-key">semestre</dt>
+                <dd class="about__info-val">6</dd>
+              </div>
+              <div class="about__info-row">
+                <dt class="about__info-key">disponible</dt>
+                <dd class="about__info-val about__info-val--green">true</dd>
+              </div>
+            </dl>
+          </figure>
         </div>
       </div>
     </section>
@@ -473,17 +471,13 @@
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="footer__container">
-      <div class="footer__top">
-        <a href="#hero" class="footer__logo" aria-label="Volver al inicio">
-          <span aria-hidden="true">&lt;</span>OG<span aria-hidden="true">/&gt;</span>
-        </a>
-        <p class="footer__tagline">Desarrollador en crecimiento, listo para aportar energía, código limpio y sumar valor desde el primer día.</p>
-      </div>
+      <a href="#hero" class="footer__logo" aria-label="Volver al inicio">
+        <span aria-hidden="true">&lt;</span>OG<span aria-hidden="true">/&gt;</span>
+      </a>
+      <p class="footer__tagline">Desarrollador en crecimiento, listo para aportar energía, código limpio y sumar valor desde el primer día.</p>
       <hr class="footer__divider" aria-hidden="true" />
-      <div class="footer__bottom">
-        <p class="footer__copy">&copy; <span id="footerYear"></span> Oscar Gonzalez &middot; Todos los derechos reservados</p>
-        <p class="footer__made">Hecho con HTML, CSS &amp; JS puro</p>
-      </div>
+      <p class="footer__copy">&copy; <span id="footerYear"></span> Oscar Gonzalez &middot; Todos los derechos reservados</p>
+      <p class="footer__made">Hecho con HTML, CSS &amp; JS puro</p>
     </div>
   </footer>
 
