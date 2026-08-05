@@ -96,6 +96,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--navbar-h);
   font-size: 16px;
+  overflow-x: hidden;
 }
 
 body {
@@ -267,12 +268,21 @@ button {
   right: 0;
   z-index: 100;
   height: var(--navbar-h);
-  transition: background var(--transition-base), 
-              box-shadow var(--transition-base),
-              backdrop-filter var(--transition-base);
 }
 
-.navbar.navbar--scrolled {
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: transparent;
+  transition: background var(--transition-base), 
+              box-shadow var(--transition-base),
+              backdrop-filter var(--transition-base),
+              -webkit-backdrop-filter var(--transition-base);
+}
+
+.navbar.navbar--scrolled::before {
   background: rgba(3, 3, 10, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -287,6 +297,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
+  z-index: 1;
 }
 
 .navbar__logo {
@@ -370,6 +382,7 @@ button {
   flex-direction: column;
   gap: 5px;
   padding: var(--space-2);
+  position: relative;
   z-index: 101;
 }
 
@@ -645,6 +658,7 @@ button {
   display: flex;
   align-items: center;
   gap: var(--space-8);
+  flex-wrap: wrap;
 }
 
 .hero__stat {
@@ -1904,15 +1918,24 @@ button {
   }
 
   /* Navbar Mobile */
+  .navbar__container {
+    position: static;
+  }
+
   .navbar__burger {
     display: flex;
   }
 
   .navbar__menu {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
     background: rgba(3, 3, 10, 0.97);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     flex-direction: column;
     justify-content: center;
     gap: var(--space-6);
@@ -1960,6 +1983,7 @@ button {
 
   .hero__stats {
     justify-content: center;
+    gap: var(--space-4);
   }
 
   /* About Mobile */

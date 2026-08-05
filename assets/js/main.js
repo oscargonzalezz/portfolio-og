@@ -294,6 +294,7 @@ const Navbar = (() => {
     burgerBtn.classList.toggle('open', isOpen);
     burgerBtn.setAttribute('aria-expanded', isOpen);
     document.body.style.overflow = isOpen ? 'hidden' : '';
+    document.documentElement.style.overflow = isOpen ? 'hidden' : '';
   }
 
   function closeMenu() {
@@ -301,6 +302,7 @@ const Navbar = (() => {
     burgerBtn?.classList.remove('open');
     burgerBtn?.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
   }
 
   function initSectionObserver() {
