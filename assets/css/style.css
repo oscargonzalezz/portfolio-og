@@ -410,6 +410,19 @@ button {
   text-transform: uppercase;
   color: var(--clr-accent);
   margin-bottom: var(--space-3);
+  position: relative;
+  padding-left: var(--space-8);
+}
+
+.section-tag::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--space-5);
+  height: 1px;
+  background: var(--clr-accent);
 }
 
 .section-title {
