@@ -70,7 +70,6 @@ const Loader = (() => {
     heroRevealEls.forEach((el, i) => {
       setTimeout(() => el.classList.add('revealed'), i * 120);
     });
-    CounterAnimation.start();
   }
 
   return { init };
@@ -384,33 +383,7 @@ const TypingEffect = (() => {
 })();
 
 
-/* ================================================================
-   6. CONTADOR ANIMADO
-   ================================================================ */
-const CounterAnimation = (() => {
-  function animateCount(el, target, duration = 1500) {
-    const start = performance.now();
-    const update = (now) => {
-      const elapsed  = now - start;
-      const progress = clamp(elapsed / duration, 0, 1);
-      const eased    = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-      el.textContent = Math.round(eased * target);
 
-      if (progress < 1) requestAnimationFrame(update);
-    };
-    requestAnimationFrame(update);
-  }
-
-  function start() {
-    const counters = qsa('[data-count]');
-    counters.forEach(el => {
-      const target = parseInt(el.dataset.count, 10);
-      animateCount(el, target);
-    });
-  }
-
-  return { start };
-})();
 
 
 /* ================================================================
